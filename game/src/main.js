@@ -450,14 +450,16 @@
   applyLang();
 
   var shot = params.get('shot');
-  if (shot === 'play' || shot === 'win') {
+  if (shot === 'play' || shot === 'win' || shot === 'lose') {
     els.titleOverlay.classList.add('hidden');
     startedAt = Date.now();
     elapsed = shot === 'win' ? 96 : 41;
     els.timeVal.textContent = fmtTime(elapsed);
     // Replay the solver's own solution: part-way for "play", all for "win".
     var moves = game.solution;
-    var n = shot === 'win' ? moves.length : Math.min(14, moves.length);
+    var n = shot === 'win' ? moves.length
+      : shot === 'lose' ? Math.min(22, moves.length)
+      : Math.min(14, moves.length);
     for (var k = 0; k < n; k++) {
       var mv = moves[k];
       if (mv === -1) { waste = game.stock[stockIdx]; stockIdx += 1; combo = 0; }
@@ -473,6 +475,16 @@
       els.endTitle.textContent = t().winTitle;
       els.endStars.textContent = '★★★';
       els.endText.innerHTML = t().winText(score, fmtTime(elapsed), game.stock.length - stockIdx);
+      els.endSub.textContent = t().seed(game.seed);
+      els.endOverlay.classList.remove('hidden');
+    }
+    if (shot === 'lose') {
+      // Stock exhausted with cards still standing: the loss screen.
+      stockIdx = game.stock.length;
+      over = true;
+      els.endTitle.textContent = t().loseTitle;
+      els.endStars.textContent = '★☆☆';
+      els.endText.innerHTML = t().loseText(cardsLeft(), score);
       els.endSub.textContent = t().seed(game.seed);
       els.endOverlay.classList.remove('hidden');
     }
