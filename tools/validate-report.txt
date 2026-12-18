@@ -1,0 +1,9 @@
+PASS  28 tableau positions
+PASS  every upper card covered by exactly 2, base uncovered
+PASS  10 base cards exposed at deal time
+PASS  adjacent: A-2, Q-K, K-A wrap; not A-3, not 7-7
+PASS  1000 seeded deals: full 52-card deck, solver solution replays to a clear
+  avg shuffles/deal 1.12 (max 4), avg stock draws in solution 19.5/23, max solver nodes 58326, 16.0 ms/deal
+PASS  deterministic: same seed deals identical cards
+
+ALL PASS
